@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Noto Sans Georgian', system-ui, sans-serif;
+  }
+  @media (pointer: fine) {
+    html,
+    body,
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    [role='button'] {
+      cursor: none !important;
+    }
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.25);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle ease-in-out infinite;
+}
+
+@keyframes comet-fly {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-35deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate3d(-115vw, 75vh, 0) rotate(-35deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-115vw, 75vh, 0) rotate(-35deg);
+    opacity: 0;
+  }
+}
+
+.comet {
+  position: absolute;
+  width: 140px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(125, 211, 252, 0.95), rgba(56, 189, 248, 0.4), transparent);
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
+  opacity: 0;
+  animation: comet-fly linear infinite;
+}
+
+.comet::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #e0f2fe;
+  box-shadow: 0 0 12px 3px rgba(56, 189, 248, 0.9);
+}
+
+.comet-1 {
+  top: 8%;
+  left: 105%;
+  animation-duration: 9s;
+  animation-delay: 0.5s;
+}
+
+.comet-2 {
+  top: 28%;
+  left: 112%;
+  width: 110px;
+  animation-duration: 12s;
+  animation-delay: 4s;
+}
+
+.comet-3 {
+  top: -5%;
+  left: 78%;
+  width: 165px;
+  animation-duration: 14s;
+  animation-delay: 7.5s;
+}
+
