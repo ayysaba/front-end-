@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Compass, Menu, X, LogOut, User, Sparkles, Map } from 'lucide-react';
+import { Compass, Menu, X, LogOut, User, Sparkles, Map, BarChart3 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import TbcLogo from './TbcLogo';
 
@@ -24,8 +24,8 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-10">
+        <div className="flex items-center gap-4">
           <Link to="/" className="flex items-center gap-2 text-white">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 shadow-lg shadow-sky-500/20">
               <Compass className="h-5 w-5 text-white" />
@@ -40,7 +40,7 @@ export default function Navbar() {
         </div>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-3 md:flex lg:gap-5">
           <NavLink to="/" end className={navLinkClass}>
             პროფესიები
           </NavLink>
@@ -51,6 +51,10 @@ export default function Navbar() {
           <NavLink to="/roadmap" className={navLinkClass}>
             <Map className="h-4 w-4" />
             ჩემი Roadmap
+          </NavLink>
+          <NavLink to="/dashboard" className={navLinkClass}>
+            <BarChart3 className="h-4 w-4" />
+            Dashboard
           </NavLink>
         </nav>
 
@@ -104,6 +108,10 @@ export default function Navbar() {
             <NavLink to="/roadmap" className={navLinkClass} onClick={() => setMenuOpen(false)}>
               <Map className="h-4 w-4" />
               ჩემი Roadmap
+            </NavLink>
+            <NavLink to="/dashboard" className={navLinkClass} onClick={() => setMenuOpen(false)}>
+              <BarChart3 className="h-4 w-4" />
+              Dashboard
             </NavLink>
           </div>
           <div className="mt-4 flex flex-col gap-3 border-t border-slate-800 pt-4">

@@ -4,20 +4,19 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 import SpaceBackground from './components/SpaceBackground';
-import CustomCursor from './components/CustomCursor';
 import HomePage from './pages/HomePage';
 import ProfessionDetailPage from './pages/ProfessionDetailPage';
 import AiNavigatorPage from './pages/AiNavigatorPage';
 import RoadmapPage from './pages/RoadmapPage';
 import AuthPage from './pages/AuthPage';
+import DashboardPage from './pages/DashboardPage';
 
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div className="relative flex min-h-screen flex-col bg-slate-950 text-slate-100">
+        <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-slate-950 text-slate-100">
           <SpaceBackground />
-          <CustomCursor />
           <div className="relative z-10 flex min-h-screen flex-col">
             <Navbar />
             <main className="flex-1">
@@ -38,6 +37,14 @@ export default function App() {
                   element={
                     <ProtectedRoute>
                       <RoadmapPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/dashboard"
+                  element={
+                    <ProtectedRoute>
+                      <DashboardPage />
                     </ProtectedRoute>
                   }
                 />

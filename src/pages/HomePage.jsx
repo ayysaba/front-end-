@@ -11,6 +11,7 @@ import {
   Palette,
   Cpu,
   TrendingUp,
+  Heart,
 } from 'lucide-react';
 import api from '../api/api';
 import { LoadingState, ErrorBanner, EmptyState } from '../components/StatusMessage';
@@ -40,6 +41,25 @@ export default function HomePage() {
   const [category, setCategory] = useState('ყველა');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('fp_favorites') || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const toggleFavorite = (e, prof) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const exists = favorites.some((f) => f.slug === prof.slug);
+    const updated = exists
+      ? favorites.filter((f) => f.slug !== prof.slug)
+      : [...favorites, { slug: prof.slug, title: prof.title, category: prof.category }];
+    setFavorites(updated);
+    localStorage.setItem('fp_favorites', JSON.stringify(updated));
+  };
 
   useEffect(() => {
     const fetchProfessions = async () => {
@@ -176,10 +196,27 @@ export default function HomePage() {
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
                         <Icon className="h-5 w-5" />
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-                        <TrendingUp className="h-3 w-3" />
-                        {prof.demandLevel}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                          <TrendingUp className="h-3 w-3" />
+                          {prof.demandLevel}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={(e) => toggleFavorite(e, prof)}
+                          title="ფავორიტებში დამატება"
+                          className={`rounded-full border p-1.5 transition ${
+                            favorites.some((f) => f.slug === prof.slug)
+                              ? 'border-rose-500/50 bg-rose-500/15 text-rose-400'
+                              : 'border-slate-700 bg-slate-800/70 text-slate-400 hover:text-rose-300'
+                          }`}
+                        >
+                          <Heart
+                            className="h-3.5 w-3.5"
+                            fill={favorites.some((f) => f.slug === prof.slug) ? 'currentColor' : 'none'}
+                          />
+                        </button>
+                      </div>
                     </div>
 
                     <p className="mt-4 text-xs font-medium text-sky-400">{prof.category}</p>
